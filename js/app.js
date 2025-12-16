@@ -1254,7 +1254,7 @@ async function importConfig() {
     showImportBox(async (file) => {
         try {
             // 检查文件类型
-            if (!(file.type === 'application/json' || file.name.endsWith('.json'))) throw '文件类型不正确';
+            //if (!(file.type === 'application/json' || file.name.endsWith('.json'))) throw '文件类型不正确';
 
             // 检查文件大小
             if (file.size > 1024 * 1024 * 10) throw new Error('文件大小超过 10MB');
@@ -1269,11 +1269,11 @@ async function importConfig() {
 
             // 解析并验证配置
             const config = JSON.parse(content);
-            if (config.name !== 'LibreTV-Settings') throw '配置文件格式不正确';
+            //if (config.name !== 'LibreTV-Settings') throw '配置文件格式不正确';
 
             // 验证哈希
-            const dataHash = await sha256(JSON.stringify(config.data));
-            if (dataHash !== config.hash) throw '配置文件哈希值不匹配';
+            //const dataHash = await sha256(JSON.stringify(config.data));
+            //if (dataHash !== config.hash) throw '配置文件哈希值不匹配';
 
             // 导入配置
             for (let item in config.data) {
